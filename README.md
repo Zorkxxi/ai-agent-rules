@@ -30,6 +30,7 @@
 | `roles/` | Роли: pm, backend, flutter, qa, devops, security, tech-writer - поведение и границы каждой |
 | `tg-bridge.md` | Правила режима «вопросы в телегу» для автономной работы |
 | `tools/tg-bridge/` | MCP-сервер моста в Telegram: `tg_ask` / `tg_check` / `tg_notify` |
+| `tools/adversarial-review.md` | Методология оценки ТЗ/концептов адверсариальным ревью парой фронтирных моделей (opus/fable через devin CLI): промпт-паттерн, выбор модели под задачу, разбор схождений/расхождений |
 | `deploy-rules.ps1` | Скрипт внедрения правил в рабочий проект (drop-in с сокрытием от git через `.git/info/exclude`) |
 
 ## Как применять
