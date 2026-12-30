@@ -27,3 +27,9 @@
 - Стиль: `pint` (`--test` на проверку) если есть `pint.json`; иначе PSR-12.
 - `.env` — никогда в коммиты/логи; `config:clear` после смены env; config-only через `config()`, не `env()` в коде.
 - `APP_DEBUG=false` на не-локали — проверяй что ничего не зависит от debug.
+
+## Laravel-специфика архитектуры (дополняет backend-architecture.md)
+- `$model->update($request->all())` — запрещён для нетривиальных сущностей (потеря семантического контроля). Действия — явные методы/команды. Следи и за mass-assignment через `$fillable`/`$guarded`.
+- Eloquent-события (`saved`/`updated`/`deleted`, `$dispatchesEvents`, обсерверы) — события строк БД, а не бизнеса: молчат на bulk-операциях (`update()` query builder'ом) и каскадных удалениях. Бизнес-реакции вешать на явные доменные события (`UserBanned`), а не на `UserSaved`.
+- Фасады/хелперы (`redirect()`, `view()`, `\Response`) — норма в контроллерах; в сервисах/командах/домене — только constructor DI.
+- Implicit route binding — допустим в простых CRUD-экранах; как только появляется кэширование, read/write splitting или нетривиальная логика загрузки — переходить на явный `findOrFail` внутри действия.
